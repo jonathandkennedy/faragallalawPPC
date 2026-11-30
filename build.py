@@ -177,7 +177,8 @@ SITE_ES = {
     "firm_tagline": "Abogados de Inmigración",
     "response_promise": "Respondemos dentro de un día hábil",
     "consultation": {
-        "line": "Consultas de estrategia con tarifa fija — al responderle confirmamos las opciones de cita y cualquier costo de consulta."
+        "line": "Consulta de estrategia: $99 — al responderle confirmamos las opciones de cita.",
+        "fee_line": "Consulta de estrategia: $99.",
     },
     "form_microcopy_privacy": "Usamos sus datos de contacto únicamente para responder a su consulta. Enviar este formulario no crea una relación abogado-cliente.",
     "offices_line": "Oficinas en Texas y Florida — servimos a clientes en todo el país",
@@ -590,12 +591,16 @@ def render_process(site, page, ui):
   </section>"""
 
 
-def render_fees(page, ui):
+def render_fees(site, page, ui):
     body = page["fees_body"]
     if isinstance(body, list):
         paras = "\n      ".join(f'<p class="section__lead fees-p">{md(p)}</p>' for p in body)
     else:
-        paras = f'<p class="section__lead" style="margin-bottom:0">{e(body)}</p>'
+        paras = f'<p class="section__lead fees-p">{e(body)}</p>'
+    # the consultation fee is stated in every costs section (never left to read as free)
+    fee_line = site["consultation"].get("fee_line")
+    if fee_line:
+        paras += f'\n      <p class="section__lead fees-p fees-consult"><strong>{e(fee_line)}</strong></p>'
     return f"""<section class="section">
     <div class="container">
       <p class="section__kicker">{e(ui['k_fees'])}</p>
@@ -831,7 +836,7 @@ def render_page(site_base, page):
   {render_fit(site, page, ui)}
   {render_why(site, page, ui)}
   {render_process(site, page, ui)}
-  {render_fees(page, ui)}
+  {render_fees(site, page, ui)}
   {render_testimonials(site, page, ui)}
   {render_attorney(site, ui)}
   {render_checklist(page, ui)}{render_faq(page, ui)}

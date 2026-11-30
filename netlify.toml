@@ -33,3 +33,16 @@
   to = "/immigration-detention-lawyer/"
   status = 301
   force = true
+
+# Retired Nov 30, 2026: the consultation is $99, not free.
+[[redirects]]
+  from = "/free-consultation"
+  to = "/case-review/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/free-consultation/*"
+  to = "/case-review/"
+  status = 301
+  force = true

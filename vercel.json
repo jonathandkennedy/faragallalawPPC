@@ -1,6 +1,24 @@
 {
   "redirects": [
-    { "source": "/find-a-detainee", "destination": "/immigration-detention-lawyer/", "statusCode": 301 },
-    { "source": "/find-a-detainee/:path*", "destination": "/immigration-detention-lawyer/", "statusCode": 301 }
+    {
+      "source": "/find-a-detainee",
+      "destination": "/immigration-detention-lawyer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/find-a-detainee/:path*",
+      "destination": "/immigration-detention-lawyer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/free-consultation",
+      "destination": "/case-review/",
+      "statusCode": 301
+    },
+    {
+      "source": "/free-consultation/:path*",
+      "destination": "/case-review/",
+      "statusCode": 301
+    }
   ]
 }

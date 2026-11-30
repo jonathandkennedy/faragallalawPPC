@@ -1,6 +1,6 @@
 # Faragalla Law — PPC Landing Page Hub
 
-A self-contained hub of 50 campaign landing pages for faragallalaw.com paid
+A self-contained hub of 49 campaign landing pages for faragallalaw.com paid
 traffic (the `results.goldbergloren.com` pattern: one focused, noindexed page
 per campaign, no site navigation, one offer per page), in three sections:
 
@@ -17,11 +17,12 @@ per campaign, no site navigation, one offer per page), in three sections:
   lead_qualified/lead_unqualified events) and, with the four deportation
   pages, the Nov 30 hiring-line layer (locator box under the H1,
   private-firm line, call buttons labelled as a line for hiring a lawyer).
-- **10 sitelink conversion pages** — slim, form-first pages with distinct URLs
+- **9 sitelink conversion pages** — slim, form-first pages with distinct URLs
   for Google Ads sitelink assets (case review, callback, Se Habla Español,
-  bond eligibility, flat fees, free consultation, work
-  visas, reviews, attorney bio, contact); see the sitelink tables in
-  STRATEGY.md for link texts, descriptions, and the free-consultation flag.
+  bond eligibility, flat fees, work visas, reviews, attorney bio,
+  contact); see the sitelink tables in STRATEGY.md for link texts and
+  descriptions. `/find-a-detainee/` and `/free-consultation/` are retired
+  and redirect.
 
 - **Campaign strategy, keyword data, ad structure:** [STRATEGY.md](STRATEGY.md)
 - **Raw keyword research exports:** `research/keywords-us.tsv`, `research/keywords-canada.tsv`
@@ -60,9 +61,9 @@ public/                   generated output — the deployable site
   index.html              internal hub directory (never an ad destination)
   thank-you.html          conversion page (fires generate_lead)
   gracias.html            Spanish conversion page (same event)
-  <campaign>/index.html   50 landing pages (34 EN + 16 ES)
+  <campaign>/index.html   49 landing pages (33 EN + 16 ES)
   thank-you-resources/, gracias-recursos/   pages for "not yet" detention leads (fire no conversion)
-  find-a-detainee/        redirect stub for the retired page (see site.json → redirects)
+  find-a-detainee/, free-consultation/   redirect stubs for retired pages (see site.json → redirects)
 research/                 keyword research exports + US-vs-Canada analysis (Aug 2026)
 ```
 
@@ -114,14 +115,11 @@ campaign_page, form_location).
   pages (the 6 slim sitelink pages skip the attorney section) on a
   brand-navy panel. Remaining sanity check: confirm with the firm this is
   Sam Faragalla's actual likeness (no AI/stock imagery on a law firm page).
-- [ ] **Consultation offer** (`site.json → consultation.line`): state plainly
-  whether the consultation is free or paid, its length, and what it includes.
-  **Now urgent:** the client-supplied `/free-consultation/` sitelink page
-  advertises a free consultation while every other page says "flat-rate…
-  any consultation fee confirmed." Do not send traffic to both messages —
-  resolve free-vs-paid, then either update `consultation.line` site-wide
-  (free) or retire `/free-consultation/` (paid). See the sitelink notes in
-  STRATEGY.md.
+- [x] ~~Consultation offer~~ — **SET (2026-11-30): the strategy consultation
+  is $99.** Stated in every form disclosure and costs section and in the
+  detention fee bar; `/free-consultation/` retired (redirects to
+  `/case-review/`). Still unknown, so not stated: the consultation's
+  length and whether the $99 is credited toward the retainer.
 - [ ] **Verify all claims** with the firm: 27+ years / 2,000+ cases / 4.8
   rating (`site.json → stats`), Baker McKenzie background, NY bar admission,
   "respond within one business day", flat-fee statements on every page, office
@@ -146,18 +144,16 @@ campaign_page, form_location).
 - [ ] Family members splitting the payment (line omitted)
 - [ ] Retainer scope: $2,500 covers locate + G-28 + bond request — confirm
   that's right for detention/bond matters specifically
-- [ ] Still open: free vs. flat-rate consultation (contradicts
-  /free-consultation/ sitelink)
+- [x] ~~Free vs. flat-rate consultation~~ — resolved 2026-11-30: $99
 
 **From the Nov 30, 2026 landing page handoff — open items:**
-- [ ] **Consultation fee amount** from the client: every page still says the
-  firm will confirm "any consultation fee" and gives no number. Once known
-  it goes next to the $2,500 line, in the costs section and in the form
-  disclosure (`site.json → consultation.line`).
-- [ ] **Japan and Singapore**: consular post and visa validity period from
-  the attorney. The three new E-2 pages name no post and state no validity
-  figure until then.
-- [ ] Ads side: remove the "Find a Detainee" sitelink; set the call
+- [x] ~~Consultation fee amount~~ — $99, added everywhere (2026-11-30).
+- [x] ~~Japan and Singapore post and validity~~ — added 2026-11-30 from the
+  State Department reciprocity schedules (Japan 60 months, Singapore 24
+  months; Tokyo / Osaka-Kobe; Embassy Singapore). The attorney should read
+  the two country FAQs once; see the table in STRATEGY.md for sources.
+- [ ] Ads side: remove the "Find a Detainee" **and "Free Consultation"**
+  sitelinks; set the call
   conversion to 90 seconds or longer; add the "we are not ICE" greeting on
   the tracking number; split the E-2 campaign by country onto the new pages.
 - [ ] If the old "Lead Form (Ads)" GTM trigger matches on a URL containing

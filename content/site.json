@@ -40,8 +40,9 @@
   "response_promise": "We respond within one business day",
   "response_note": "VERIFY the firm can actually meet this. If they respond same-day, say that instead — speed-to-lead is the single biggest lever on PPC lead conversion.",
   "consultation": {
-    "line": "Flat-rate strategy consultations — we confirm scheduling options and any consultation fee when we reply.",
-    "note": "LAUNCH BLOCKER — set the real offer. If consultations are free, change this to 'Free 30-minute consultation — no obligation.' If paid, state the fee and whether it credits toward the retainer. Vague offers were the #1 conversion killer flagged in the page review."
+    "line": "Strategy consultation: $99 — we confirm scheduling options when we reply.",
+    "fee_line": "Strategy consultation: $99.",
+    "note": "SET 2026-11-30 per client: the consultation is paid, $99. Not stated on the pages (unconfirmed): its length, and whether the $99 is credited toward the retainer."
   },
   "form": {
     "endpoint": "",
@@ -79,6 +80,7 @@
   "callrail_swap_url": "https://cdn.calltrk.com/companies/854671427/7797451931b808e7df78/12/swap.js",
   "callrail_note": "SET 2026-09-03 per client: CallRail swap.js (company 854671427), rendered before </body> on every page. Stored with explicit https: (CallRail issues it protocol-relative; identical on the live site, and this way it also works in local previews). VERIFY in CallRail that the swap target matches the displayed number (866) 655-3729 so DNI fires, and that the pool covers Google Ads keyword-level attribution.",
   "redirects": {
-    "find-a-detainee": "immigration-detention-lawyer"
+    "find-a-detainee": "immigration-detention-lawyer",
+    "free-consultation": "case-review"
   }
 }

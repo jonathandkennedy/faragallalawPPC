@@ -221,7 +221,7 @@ landers). Description lines are the client's copy; two exceeded Google's
 
 | Sitelink text (≤25 chars) | Final URL | Description lines (≤35 chars each) | Notes |
 |---|---|---|---|
-| Free Consultation | `/free-consultation/` | "Speak with an immigration attorney" / "Confidential case review today" | ⚠️ see Free-consultation flag below |
+| ~~Free Consultation~~ | ~~`/free-consultation/`~~ | **Retired Nov 30, 2026** — the consultation is $99, not free. The URL 301s to `/case-review/`. Remove the sitelink asset in Google Ads. | — |
 | Green Card Help | `/green-card-lawyer/` (existing lander) | "Family & marriage green cards" / "I-130, I-485 & consular processing" | Service sitelink → existing page |
 | Citizenship Help | `/citizenship-lawyer/` (existing lander) | "Naturalization & N-400 filings" / "Interview prep & eligibility check" | D2 trimmed from "Interview prep and eligibility review" (37 chars) |
 | Deportation Defense | `/deportation-defense-lawyer/` (existing lander) | "Removal hearings & ICE detention" / "Fast response for court notices" | Service sitelink → existing page (use `/texas-deportation-defense-lawyer/` on TX campaigns) |
@@ -231,14 +231,15 @@ landers). Description lines are the client's copy; two exceeded Google's
 | Contact Our Office | `/contact/` | "Call or request a callback" / "Same-day responses when possible" | ⚠️ client copy said "Call, text, or request a callback" — don't advertise texting until an SMS line (e.g. CallRail SMS) actually exists |
 
 Notes:
-- **Free-consultation flag (unresolved):** `/free-consultation/` is built to the
-  client's copy and its on-page microcopy says the initial consultation is
-  free. Site-wide, every other page still says "flat-rate strategy
-  consultations… any consultation fee confirmed when we reply." **Do not run
-  both messages at once.** If the firm confirms free consultations: update
-  `site.json → consultation.line`, rename `/case-review/` copy to "Free Case
-  Review," and keep this sitelink. If consultations are paid: retire this
-  sitelink/page and keep "Case Review."
+- **Consultation fee (resolved Nov 30, 2026): the strategy consultation is
+  $99.** Every form disclosure says "Strategy consultation: $99", every
+  costs section ends with the same line, and the nine detention pages carry
+  it in the fee bar next to the $2,500 line (`site.json →
+  consultation.line` / `fee_line`; Spanish in `SITE_ES`). `/free-consultation/`
+  is retired and redirects to `/case-review/`; never advertise a free
+  consultation in ads or sitelinks. Not stated anywhere because the client
+  hasn't said: the consultation's length, and whether the $99 is credited
+  toward the retainer.
 - Google shows max 4 sitelinks per ad on desktop (fewer on mobile) — attach
   6–10 per campaign and let the system rotate; prioritize Case Review /
   Speak to a Lawyer / Fees + the campaign-relevant service link.
@@ -367,12 +368,18 @@ its own country) so answers are comparable, and `citizenship` rides on the
 | `/e2-visa-japanese-citizens/` | Japan |
 | `/e2-visa-singapore-citizens/` | Singapore |
 
-**Waiting on the attorney:** the consular post and the visa validity period
-for Japan and for Singapore. Until supplied, the three new pages say "the
-U.S. embassy or consulate that handles E visas for your country" and "we
-confirm the current validity period at the consultation" — no post is
-named and no validity figure is stated. Once the pages are live, split the
-E-2 campaign by country and point each at its lander.
+**Country facts on the pages (added Nov 30, 2026):**
+
+| | Japan | Singapore | Source |
+|---|---|---|---|
+| E-2 visa validity | up to 60 months, multiple entries | up to 24 months, multiple entries | State Department visa reciprocity schedule for each country (travel.state.gov), checked Nov 30, 2026 |
+| Where to apply | U.S. Embassy Tokyo or U.S. Consulate General Osaka-Kobe | U.S. Embassy Singapore | Embassy visa pages list E visas; the Tokyo / Osaka-Kobe split is confirmed by several practitioner sources, not by an official page |
+
+The generic `/e2-visa-lawyer/` page still names no post and no validity
+figure, since both vary by country. Reciprocity schedules change: recheck
+them if these pages run for long, and have the attorney read the two
+country FAQs once. Once the pages are live, split the E-2 campaign by
+country and point each at its lander.
 
 ## Negative keywords (shared list, all campaigns)
 

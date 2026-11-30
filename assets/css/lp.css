@@ -1050,3 +1050,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 
 /* Resources page for "not yet" leads */
 .res-h2 { margin: 26px 0 14px; font-size: 20px; color: var(--navy-900); }
+
+/* Costs section: stacked paragraphs, consultation fee line last */
+.fees-p:last-child { margin-bottom: 0; }
