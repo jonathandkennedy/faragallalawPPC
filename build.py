@@ -71,11 +71,6 @@ UI_EN = {
     "msg_sending": "Sending your request…",
     "msg_error": "Something went wrong sending the form. Please call us instead — the number is at the top of the page.",
     "urgent_note": "Marked urgent? Don't wait for a reply — call now for the fastest response:",
-    "notyet_lead": "Thank you. Since the retainer isn't possible yet, we can't open the case today — but here's what you can do right now:",
-    "notyet_b1": "Find where they're being held with the official locator:",
-    "notyet_b2": "Get them this message: don't sign anything, and ask to speak with a lawyer.",
-    "notyet_b3": "When the family has the retainer together, call",
-    "notyet_b3_rest": " and we move the same day.",
     "locator_line_pre": "Just looking for someone in detention? Search free at",
     "locator_line_locator": "ICE's official detainee locator",
     "locator_line_mid": "or see the government guide at",
@@ -141,11 +136,6 @@ UI_ES = {
     "msg_sending": "Enviando su solicitud…",
     "msg_error": "Ocurrió un error al enviar el formulario. Por favor llámenos — el número está en la parte superior de la página.",
     "urgent_note": "¿Es urgente? No espere la respuesta — llame ahora para la atención más rápida:",
-    "notyet_lead": "Gracias. Como todavía no puede cubrir el anticipo, no podemos abrir el caso hoy — pero esto es lo que sí puede hacer ahora mismo:",
-    "notyet_b1": "Encuentre dónde lo tienen con el localizador oficial:",
-    "notyet_b2": "Hágale llegar este mensaje: que no firme nada y que pida hablar con un abogado.",
-    "notyet_b3": "Cuando la familia reúna el anticipo, llame al",
-    "notyet_b3_rest": " y nos movemos el mismo día.",
     "locator_line_pre": "¿Solo busca localizar a alguien detenido? Búsquelo gratis en el",
     "locator_line_locator": "localizador oficial de ICE",
     "locator_line_mid": "o vea la guía del gobierno en",
@@ -229,8 +219,46 @@ TY_ES = {
 }
 
 
+# Detention / removal landers ("hire_line": true): every call element is
+# labelled as a line for hiring a lawyer, and the page says in plain words
+# that the firm is private and cannot look detainees up by phone.
+HIRE_UI_EN = {
+    "call_hire": "Call to hire a lawyer",
+    "call_now": "Call to hire a lawyer",
+    "or_call": "or call to hire a lawyer:",
+    "final_call": "Ready to hire a lawyer? Call {phone} — tell us you're calling about the {campaign} page.",
+    "urgent_note": "Urgent? Call now to hire a lawyer — it's the fastest way to open the case:",
+    "private_firm": "Faragalla Law is a private law firm. We are not ICE or a government agency.",
+    "locator_box": "**Only trying to find where someone is being held?** You don't need a lawyer for that, and we can't look them up for you over the phone. Search free on the official locator: locator.ice.gov. **This phone line is for hiring a lawyer only.**",
+    "fee_under_phone": "Cases from $2,500 down",
+    "resources_path": "/thank-you-resources/",
+}
+HIRE_UI_ES = {
+    "call_hire": "Llamar para contratar abogado",
+    "call_now": "Contratar abogado: llamar",
+    "or_call": "o llame para contratar abogado:",
+    "final_call": "¿Listo para contratar abogado? Llame al {phone} — mencione que vio la página «{campaign}».",
+    "urgent_note": "¿Es urgente? Llame ahora para contratar abogado — es la forma más rápida de abrir el caso:",
+    "private_firm": "Faragalla Law es un bufete privado de abogados. No somos ICE ni una oficina del gobierno.",
+    "locator_box": "**¿Solo quiere saber dónde está detenido su familiar?** No necesita abogado para eso y no podemos buscarlo por teléfono. Use gratis el localizador oficial: locator.ice.gov. **Esta línea es solo para contratar un abogado.**",
+    "fee_under_phone": "Casos desde $2,500 de anticipo",
+    "resources_path": "/gracias-recursos/",
+}
+
+
+def is_hire(page):
+    return bool(page.get("hire_line"))
+
+
+def has_retainer_q(page):
+    return any(q.get("name") == "retainer_ability" for q in page.get("qualifiers", []))
+
+
 def ui_for(page):
-    base = {**UI_EN, **UI_ES} if page.get("lang") == "es" else dict(UI_EN)
+    es = page.get("lang") == "es"
+    base = {**UI_EN, **UI_ES} if es else dict(UI_EN)
+    if is_hire(page):
+        base.update(HIRE_UI_ES if es else HIRE_UI_EN)
     return {**base, **page.get("ui", {})}
 
 
@@ -307,16 +335,33 @@ def render_form(site, page, ui, location):
             else f"<option>{e(o)}</option>"
             for o in q["options"]
         )
+        placeholder_sel = " selected"
+        if q.get("default"):
+            # preselected answer (e.g. the country a country-specific lander is for)
+            needle = f">{e(q['default'])}</option>"
+            assert needle in opts, f"{slug}: default {q['default']!r} is not an option of {q['name']}"
+            opts = opts.replace(needle, f" selected{needle}", 1)
+            placeholder_sel = ""
         qualifiers += f"""
       <div>
         <label for="{location}-{q['name']}">{e(q['label'])}</label>
         <select id="{location}-{q['name']}" name="{q['name']}" required>
-          <option value="" selected disabled>{e(ui['select_one'])}</option>{opts}
+          <option value=""{placeholder_sel} disabled>{e(ui['select_one'])}</option>{opts}
         </select>
       </div>"""
 
-    return f"""<form class="lp-form" method="POST" action="{e(action)}" name="lead-{slug}"
-      data-form-location="{location}" data-endpoint="{e(endpoint)}" data-thankyou="{ui['thankyou_path']}"
+    private = ""
+    locbox = ""
+    notyet_attr = ""
+    if is_hire(page):
+        private = f'<p class="form-card__private">{e(ui["private_firm"])}</p>\n        '
+        # shown inline by lp.js when the "I don't know where they are" answer is picked
+        locbox = f'\n      <div class="locator-box locator-box--inline" role="note" hidden><p>{link_official(md(ui["locator_box"]))}</p></div>'
+    if has_retainer_q(page):
+        notyet_attr = f' data-thankyou-notyet="{ui["resources_path"]}"'
+
+    return f"""{private}<form class="lp-form" method="POST" action="{e(action)}" name="lead-{slug}"
+      data-form-location="{location}" data-endpoint="{e(endpoint)}" data-thankyou="{ui['thankyou_path']}"{notyet_attr}
       data-msg-sending="{e(ui['msg_sending'])}" data-msg-error="{e(ui['msg_error'])}"
       data-urgent-note="{e(ui['urgent_note'])}" data-phone-tel="{e(site['phone_tel'])}" data-phone-display="{e(site['phone_display'])}"{netlify_attrs}>
       <input type="hidden" name="form-name" value="lead-{slug}">
@@ -335,12 +380,12 @@ def render_form(site, page, ui, location):
         <label for="{location}-phone">{e(ui['phone'])}</label>
         <input id="{location}-phone" type="tel" name="phone" autocomplete="tel" inputmode="tel" required>
         <div class="field-hint">{e(ui['phone_hint'])}</div>
-      </div>{qualifiers}
+      </div>{qualifiers}{locbox}
       <div class="lp-form__status" role="status" aria-live="polite"></div>
       <button class="btn btn--primary btn--block" type="submit">{e(page['cta_label'])}</button>
       <p class="lp-form__microcopy">{e(site['response_promise'])}. {e(site['consultation']['line'])}
       {e(site['form_microcopy_privacy'])} {e(ui['see_privacy'])} <a href="{e(site['privacy_url'])}" target="_blank" rel="noopener">{e(ui['privacy_policy']).replace(' ', '&nbsp;')}</a>.</p>
-    </form>{notyet_panel(site, page, ui)}{locator_line(page, ui)}"""
+    </form>{locator_line(page, ui)}"""
 
 
 LOCATOR_URL = "https://locator.ice.gov/odls/#/search"
@@ -359,32 +404,13 @@ def link_official(escaped_text):
 def locator_line(page, ui):
     """Small line under the form pointing locator-searchers to the free
     official tools (detention pages only)."""
-    if not any(q.get("name") == "retainer_ability" for q in page.get("qualifiers", [])):
+    if not has_retainer_q(page):
         return ""
     return (f'\n    <p class="form-card__locator">{e(ui["locator_line_pre"])} '
             f'<a href="{LOCATOR_URL}" target="_blank" rel="noopener">{e(ui["locator_line_locator"])}</a> '
             f'{e(ui["locator_line_mid"])} '
             f'<a href="{GUIDE_URL}" target="_blank" rel="noopener">usa.gov/detained-by-ice</a>. '
             f'{e(ui["locator_line_post"])}</p>')
-
-
-def notyet_panel(site, page, ui):
-    """Inline post-submit state for leads who can't cover the retainer yet.
-    Rendered hidden next to the form; lp.js reveals it instead of redirecting."""
-    has_retainer_q = any(
-        q.get("name") == "retainer_ability" for q in page.get("qualifiers", [])
-    )
-    if not has_retainer_q:
-        return ""
-    return f"""
-    <div class="lp-form__notyet" hidden>
-      <p class="lp-form__notyet-lead">{e(ui['notyet_lead'])}</p>
-      <ul>
-        <li>{e(ui['notyet_b1'])} <a href="{LOCATOR_URL}" target="_blank" rel="noopener">locator.ice.gov</a></li>
-        <li>{e(ui['notyet_b2'])}</li>
-        <li>{e(ui['notyet_b3'])} <a href="tel:{e(site['phone_tel'])}" data-call-location="notyet">{e(site['phone_display'])}</a>{e(ui['notyet_b3_rest'])}</li>
-      </ul>
-    </div>"""
 
 
 def render_checklist(page, ui):
@@ -404,7 +430,14 @@ def render_checklist(page, ui):
 
 
 def render_header(site, page, ui):
-    return f"""<header class="lp-header">
+    hire = is_hire(page)
+    if hire:
+        label = f'<span class="lp-header__hire">{e(ui["call_hire"])}</span>'
+        notice = f'\n  <p class="lp-notice">{e(ui["private_firm"])}</p>'
+    else:
+        label = f'<span class="visually-hidden">{e(ui["call_firm"])} {e(site["firm_name"])}</span>'
+        notice = ""
+    return f"""<header class="lp-header{' lp-header--hire' if hire else ''}">
     <div class="container lp-header__inner">
       <a class="lp-header__brand" href="#top" aria-label="{e(site['firm_name'])} — {e(ui['back_to_top'])}">
         <span class="lp-header__name">{e(site['firm_name'])}</span>
@@ -413,12 +446,12 @@ def render_header(site, page, ui):
       <div class="lp-header__actions">
         <a class="lp-header__phone" href="tel:{e(site['phone_tel'])}" data-call-location="header">
           {ICON_PHONE}<span class="lp-header__phone-num">{e(site['phone_display'])}</span>
-          <span class="visually-hidden">{e(ui['call_firm'])} {e(site['firm_name'])}</span>
+          {label}
         </a>
         <a class="btn btn--primary btn--sm lp-header__cta" href="#lead-form" data-jump-form>{e(page['cta_short'])}</a>
       </div>
     </div>
-  </header>"""
+  </header>{notice}"""
 
 
 def render_hero(site, page, ui):
@@ -431,20 +464,27 @@ def render_hero(site, page, ui):
     if page.get("hero_note"):
         note = link_official(md(page["hero_note"]))
         hero_note = f'<p class="hero__note">{note}</p>'
+    locator_box = ""
+    if is_hire(page):
+        locator_box = f'<div class="locator-box" role="note"><p>{link_official(md(ui["locator_box"]))}</p></div>'
+    call_fee = ""
+    if is_hire(page) and page.get("fee_bar"):
+        call_fee = f'<span class="call-fee">{e(ui["fee_under_phone"])}</span>'
     return f"""<section class="hero" id="top">
     <div class="container hero__grid">
       <div>
         <p class="hero__eyebrow">{e(page['eyebrow'])}</p>
         <h1>{e(page['h1'])}</h1>
-        <p class="hero__sub">{e(page['hero_sub'])}</p>
+        {locator_box}
         {fee_bar}
+        <p class="hero__sub">{e(page['hero_sub'])}</p>
         <ul class="hero__bullets">
           {bullets}
         </ul>
         {hero_note}
         <div class="hero__cta-wrap">
           <a class="btn btn--primary" href="#lead-form" data-jump-form>{e(page['cta_label'])}</a>
-          <p class="hero__call">{e(ui['or_call'])} <a href="tel:{e(site['phone_tel'])}" data-call-location="hero">{e(site['phone_display'])}</a></p>
+          <p class="hero__call">{e(ui['or_call'])} <a href="tel:{e(site['phone_tel'])}" data-call-location="hero">{e(site['phone_display'])}</a>{call_fee}</p>
         </div>
         <div class="hero__trust">
           <span><strong>{e(stats[0]['value'])}</strong> {e(stats[0]['label'].lower())}</span>
@@ -652,6 +692,8 @@ def render_final(site, page, ui):
     phone_link = f'<a href="tel:{e(site["phone_tel"])}" data-call-location="final">{e(site["phone_display"])}</a>'
     call_line = e(ui["final_call"]).replace("{phone}", phone_link).replace("{campaign}", e(page["campaign"]))
     bottom_title = page.get("form_title_bottom", page["form_title"])
+    if is_hire(page) and page.get("fee_bar"):
+        call_line += f'<span class="call-fee">{e(ui["fee_under_phone"])}</span>'
     return f"""<section class="section section--navy final">
     <div class="container">
       <p class="section__kicker">{e(ui['k_final'])}</p>
@@ -780,7 +822,7 @@ def render_page(site_base, page):
 <head>
   {head}
 </head>
-<body>
+<body{' class="is-hire"' if is_hire(page) else ''}>
   {gtm_noscript(site)}
   {render_header(site, page, ui)}
   <main>
@@ -876,6 +918,119 @@ def render_thank_you(site, ty, lang):
   </main>
   {render_footer(site, {**UI_EN} if lang == 'en' else {**UI_EN, 'privacy_policy': 'Política de Privacidad', 'main_site': 'Sitio web principal'})}
   {callrail_script(site)}
+</body>
+</html>
+"""
+
+
+RES_EN = {
+    "path": "/thank-you-resources/",
+    "title": "We Received Your Information",
+    "meta_description": "We received your information. Free official resources for finding someone in ICE detention.",
+    "h1": "We received your information.",
+    "lead": "Because the $2,500 retainer isn't possible yet, we can't open the case today. We'll follow up with you by email.",
+    "h2": "What you can do right now, for free",
+    "items": [
+        ("Find where they're being held",
+         "Search ICE's official detainee locator with the A-number and country of birth, or with the full name, date of birth and country: locator.ice.gov"),
+        ("Read the government's guide",
+         "It explains how to locate someone, how to contact them, and how immigration bond works: usa.gov/detained-by-ice"),
+        ("Get them this message",
+         "Don't sign anything, and ask to speak with a lawyer. Papers signed in detention can waive the right to see a judge."),
+    ],
+    "ready": "When the family has the retainer together, call {phone} to hire a lawyer, and we start the same day.",
+    "private_firm": HIRE_UI_EN["private_firm"],
+}
+
+RES_ES = {
+    "path": "/gracias-recursos/",
+    "title": "Recibimos Su Información",
+    "meta_description": "Recibimos su información. Recursos oficiales y gratuitos para encontrar a una persona detenida por ICE.",
+    "h1": "Recibimos su información.",
+    "lead": "Como todavía no es posible cubrir el anticipo de $2,500, no podemos abrir el caso hoy. Le daremos seguimiento por correo electrónico.",
+    "h2": "Lo que puede hacer ahora mismo, gratis",
+    "items": [
+        ("Encuentre dónde lo tienen",
+         "Busque en el localizador oficial de ICE con el número A y el país de nacimiento, o con el nombre completo, la fecha de nacimiento y el país: locator.ice.gov"),
+        ("Lea la guía del gobierno",
+         "Explica cómo localizar a una persona, cómo comunicarse con ella y cómo funciona la fianza de inmigración: usa.gov/detained-by-ice"),
+        ("Hágale llegar este mensaje",
+         "Que no firme nada y que pida hablar con un abogado. Los papeles firmados en detención pueden renunciar al derecho de ver a un juez."),
+    ],
+    "ready": "Cuando la familia reúna el anticipo, llame al {phone} para contratar abogado, y empezamos ese mismo día.",
+    "private_firm": HIRE_UI_ES["private_firm"],
+}
+
+
+def render_resources(site, res, lang):
+    """Thank-you page for detention leads who answered "not yet" on the
+    retainer. Deliberately pushes NO generate_lead event: these submissions
+    must never count as a lead conversion."""
+    head = render_head(
+        site,
+        f"{res['title']} | {site['firm_name']}",
+        res["meta_description"],
+        f"{site['base_url'].rstrip('/')}{res['path']}",
+    )
+    items = "\n      ".join(
+        f'<div class="card"><h3><span>{i}.</span> {e(t)}</h3><p>{link_official(e(b))}</p></div>'
+        for i, (t, b) in enumerate(res["items"], 1)
+    )
+    phone_link = f'<a href="tel:{e(site["phone_tel"])}" data-call-location="resources">{e(site["phone_display"])}</a>'
+    ready = e(res["ready"]).replace("{phone}", phone_link)
+    footer_ui = {**UI_EN} if lang == "en" else {**UI_EN, "privacy_policy": "Política de Privacidad", "main_site": "Sitio web principal"}
+    return f"""<!doctype html>
+<html lang="{lang}">
+<head>
+  {head}
+  <script>try {{ sessionStorage.removeItem('fl_lead_user_data'); }} catch (e) {{}}</script>
+</head>
+<body>
+  {gtm_noscript(site)}
+  <header class="lp-header">
+    <div class="container lp-header__inner">
+      <span class="lp-header__brand">
+        <span class="lp-header__name">{e(site['firm_name'])}</span>
+        <span class="lp-header__tag">{e(site['firm_tagline'])}</span>
+      </span>
+    </div>
+  </header>
+  <p class="lp-notice">{e(res['private_firm'])}</p>
+  <main class="ty-wrap">
+    <h1>{e(res['h1'])}</h1>
+    <p class="ty-lead">{e(res['lead'])}</p>
+    <h2 class="res-h2">{e(res['h2'])}</h2>
+    <div class="ty-steps">
+      {items}
+    </div>
+    <p class="ty-ready">{ready}</p>
+    <p class="lp-form__microcopy">{e(site['form_microcopy_privacy'])}</p>
+  </main>
+  {render_footer(site, footer_ui)}
+  {callrail_script(site)}
+</body>
+</html>
+"""
+
+
+def render_redirect(site, target_slug):
+    """Stub for a retired page. The host-level 301 (netlify.toml / vercel.json)
+    answers first where it applies; this guarantees the old URL never 404s
+    and keeps the query string (gclid, utm_*) on the way through."""
+    target = f"/{target_slug}/"
+    canonical = f"{site['base_url'].rstrip('/')}{target}"
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Redirecting…</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="{e(canonical)}">
+  <script>location.replace('{target}' + location.search + location.hash);</script>
+  <meta http-equiv="refresh" content="0; url={target}">
+</head>
+<body>
+  <p><a href="{target}">Continue</a></p>
 </body>
 </html>
 """
@@ -1023,7 +1178,7 @@ def render_index(site, pages):
       <p class="section__lead">Each page below is a self-contained ad destination for one campaign.
       Point ads at the page URLs directly — never at this index. All pages are noindexed.</p>
       {section_html}
-      <p class="section__lead" style="font-size:14px">Conversion pages: <a href="/thank-you.html">/thank-you.html</a> · <a href="/gracias.html">/gracias.html</a> (ES) · Strategy &amp; launch checklist: see README.md and STRATEGY.md in the repository.</p>
+      <p class="section__lead" style="font-size:14px">Conversion pages: <a href="/thank-you.html">/thank-you.html</a> · <a href="/gracias.html">/gracias.html</a> (ES) · Not-yet resource pages (no conversion fires): <a href="/thank-you-resources/">/thank-you-resources/</a> · <a href="/gracias-recursos/">/gracias-recursos/</a> (ES) · Strategy &amp; launch checklist: see README.md and STRATEGY.md in the repository.</p>
     </div>
   </main>
   {render_footer(site, UI_EN)}
@@ -1073,6 +1228,24 @@ def main():
         site_es = merge_site(site, es_pages[0])
         (PUBLIC / "gracias.html").write_text(render_thank_you(site_es, TY_ES, "es"), encoding="utf-8")
         print("  built /gracias.html")
+
+    # resources pages for "not yet" detention leads (no conversion event)
+    (PUBLIC / "thank-you-resources").mkdir()
+    (PUBLIC / "thank-you-resources" / "index.html").write_text(render_resources(site, RES_EN, "en"), encoding="utf-8")
+    print("  built /thank-you-resources/")
+    if es_pages:
+        (PUBLIC / "gracias-recursos").mkdir()
+        (PUBLIC / "gracias-recursos" / "index.html").write_text(render_resources(site_es, RES_ES, "es"), encoding="utf-8")
+        print("  built /gracias-recursos/")
+
+    # retired pages: redirect stubs (see also netlify.toml / vercel.json)
+    slugs = {p["slug"] for p in pages}
+    for old, new in site.get("redirects", {}).items():
+        assert old not in slugs, f"redirect source /{old}/ is still a live page"
+        assert new in slugs, f"redirect target /{new}/ does not exist"
+        (PUBLIC / old).mkdir()
+        (PUBLIC / old / "index.html").write_text(render_redirect(site, new), encoding="utf-8")
+        print(f"  redirect /{old}/ -> /{new}/")
 
     (PUBLIC / "index.html").write_text(render_index(site, pages), encoding="utf-8")
     print("  built /index.html (hub directory)")

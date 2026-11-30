@@ -170,10 +170,39 @@
     });
   }
 
+  /* ---- "I don't know where they are" → show the official-locator box under
+     the field right away. Never blocks the submit. ---- */
+  var LOCUNK_RX = /no sé dónde|can.t find where|don.t know where/i;
+
+  function watchLocationUnknown(form) {
+    var box = form.querySelector('.locator-box--inline');
+    if (!box) return;
+    var sels = form.querySelectorAll('select');
+    var update = function () {
+      var host = null;
+      sels.forEach(function (sel) {
+        var opt = sel.options[sel.selectedIndex];
+        var unknown = opt && (LOCUNK_RX.test(opt.text) || (sel.name === 'detained_state' && sel.value === 'unknown'));
+        if (unknown && !host) host = sel;
+      });
+      if (host) {
+        host.parentNode.appendChild(box);
+        if (box.hidden) {
+          window.dataLayer.push({ event: 'location_unknown_selected', form_location: form.getAttribute('data-form-location') || 'unknown', page_path: window.location.pathname, page_name: pageName() });
+        }
+        box.hidden = false;
+      } else {
+        box.hidden = true;
+      }
+    };
+    sels.forEach(function (sel) { sel.addEventListener('change', update); });
+  }
+
   /* ---- Form submit: POST, then redirect to thank-you (the real conversion page) ---- */
   function handleForm(form) {
     fillHidden(form);
     watchUrgency(form);
+    watchLocationUnknown(form);
     if (form.querySelector('[name="retainer_ability"]') || AW_LABELS.lead_generic) loadGtag();
 
     form.addEventListener('submit', function (e) {
@@ -195,16 +224,6 @@
       var ud = userData(form);
       try { sessionStorage.setItem('fl_lead_user_data', JSON.stringify(ud)); } catch (err) {}
 
-      window.dataLayer.push({
-        event: 'lead_form_submit',
-        form_location: location_id,
-        page_path: window.location.pathname,
-        page_name: pageName(),
-        user_data: ud
-      });
-
-      /* Lead qualification (detention pages): classify on retainer ability.
-         Smart Bidding is fed lead_qualified only — see STRATEGY.md. */
       var selVal = function (names) {
         for (var i = 0; i < names.length; i++) {
           var el = form.querySelector('[name="' + names[i] + '"]');
@@ -212,6 +231,21 @@
         }
         return '';
       };
+
+      var submitPush = {
+        event: 'lead_form_submit',
+        form_location: location_id,
+        page_path: window.location.pathname,
+        page_name: pageName(),
+        user_data: ud
+      };
+      var citizenship = selVal(['citizenship']);   // E-2 pages: split leads by country
+      if (citizenship) submitPush.citizenship = citizenship;
+      window.dataLayer.push(submitPush);
+
+      /* Lead qualification (detention pages): classify on retainer ability
+         (pay_today | credit_card | not_yet). Only pay_today / credit_card
+         count as a Google Ads lead — see STRATEGY.md. */
       var retainer = selVal(['retainer_ability']);
       var isNotYet = retainer === 'not_yet';
       if (retainer) {
@@ -243,13 +277,15 @@
       }).then(function (res) {
         if (!res.ok) throw new Error('HTTP ' + res.status);
         if (isNotYet) {
-          // No thank-you redirect for unqualified leads: show the inline
-          // "not yet" guidance (locator, sign-nothing, call when ready).
-          fireAdsConversion('lead_unqualified');
-          var panel = form.parentNode.querySelector('.lp-form__notyet');
-          form.hidden = true;
-          if (status) status.textContent = '';
-          if (panel) { panel.hidden = false; panel.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+          // Unqualified leads never reach the conversion thank-you page: they
+          // go to the resources page (official locator + government guide),
+          // which fires no lead event.
+          var resPath = form.getAttribute('data-thankyou-notyet');
+          var goRes = function () {
+            if (resPath) { window.location.assign(resPath + '?from=' + encodeURIComponent(window.location.pathname)); return; }
+            form.hidden = true;
+          };
+          fireAdsConversion('lead_unqualified', goRes);
           return;
         }
         var qs = new URLSearchParams();

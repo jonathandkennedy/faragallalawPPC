@@ -20,12 +20,16 @@
   "qualifiers": [
     {
       "name": "citizenship",
-      "label": "Are you a Canadian citizen?",
+      "label": "Country of citizenship",
       "options": [
-        "Yes — Canadian citizen",
-        "No — citizen of another treaty country",
-        "No — not sure if my country qualifies"
-      ]
+        "Canada",
+        "Japan",
+        "Singapore",
+        "United Kingdom",
+        "Other treaty country",
+        "Not sure"
+      ],
+      "default": "Canada"
     },
     {
       "name": "investment",

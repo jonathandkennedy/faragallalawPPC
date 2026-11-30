@@ -2,6 +2,7 @@
   "slug": "deportation-defense-lawyer",
   "campaign": "Deportation / Removal Defense",
   "priority": 14,
+  "hire_line": true,
   "meta_title": "Deportation Defense Lawyer | Faragalla Law",
   "meta_description": "In removal proceedings, detained, or living with an old order? Faragalla Law builds deportation defenses — relief eligibility, bond, and motions to reopen. Urgent cases: call now.",
   "eyebrow": "Deportation & Removal Defense Attorneys",
@@ -130,7 +131,7 @@
     },
     {
       "q": "Should my family member sign anything ICE gives them?",
-      "a": "Not before understanding it. Signing a stipulated removal or voluntary departure paper can waive the right to see a judge at all. Everyone has the right to say they want to speak with a lawyer. If someone is detained, call us with their full name and A-number and we'll locate them and move on the case."
+      "a": "Not before understanding it. Signing a stipulated removal or voluntary departure paper can waive the right to see a judge at all. Everyone has the right to say they want to speak with a lawyer. If someone is detained, call us to hire a lawyer, with their full name and A-number — once hired, we confirm where they're held and move on the case."
     }
   ],
   "service_name": "Deportation & Removal Defense Services",

@@ -1,6 +1,6 @@
 # Faragalla Law — PPC Landing Page Hub
 
-A self-contained hub of 48 campaign landing pages for faragallalaw.com paid
+A self-contained hub of 50 campaign landing pages for faragallalaw.com paid
 traffic (the `results.goldbergloren.com` pattern: one focused, noindexed page
 per campaign, no site navigation, one offer per page), in three sections:
 
@@ -14,10 +14,12 @@ per campaign, no site navigation, one offer per page), in three sections:
   (/fianza-de-inmigracion/, /immigration-bond-lawyer/). All nine detention
   pages carry the $2,500-retainer qualification layer from the Oct 19
   campaign handoff (fee bar, retainer + state form fields,
-  lead_qualified/lead_unqualified events, not-yet inline state).
-- **11 sitelink conversion pages** — slim, form-first pages with distinct URLs
+  lead_qualified/lead_unqualified events) and, with the four deportation
+  pages, the Nov 30 hiring-line layer (locator box under the H1,
+  private-firm line, call buttons labelled as a line for hiring a lawyer).
+- **10 sitelink conversion pages** — slim, form-first pages with distinct URLs
   for Google Ads sitelink assets (case review, callback, Se Habla Español,
-  bond eligibility, find-a-detainee, flat fees, free consultation, work
+  bond eligibility, flat fees, free consultation, work
   visas, reviews, attorney bio, contact); see the sitelink tables in
   STRATEGY.md for link texts, descriptions, and the free-consultation flag.
 
@@ -45,7 +47,11 @@ content/pages/*.json      one file per campaign: all copy, FAQs, form qualifiers
                           "site_overrides" (per-page firm copy, e.g. Spanish stats/attorney bio),
                           "section" (hub-index grouping), "template": "sitelink" (slim
                           form-first layout), "call_first" (big call button above the form),
-                          and "form_title_bottom" (final-CTA form heading override)
+                          "form_title_bottom" (final-CTA form heading override),
+                          "hire_line": true (detention/removal layer: locator box under the H1,
+                          private-firm line, call buttons labelled as a hiring line), and a
+                          qualifier's "default" (preselected dropdown answer)
+content/site.json → redirects   retired slug → live slug; build.py emits a redirect stub
 static/                   files copied verbatim to the site root on every build
                           (Google Search Console verification file lives here — never delete)
 assets/css/lp.css         design system (mobile-first, system fonts, WCAG-checked buttons)
@@ -54,7 +60,9 @@ public/                   generated output — the deployable site
   index.html              internal hub directory (never an ad destination)
   thank-you.html          conversion page (fires generate_lead)
   gracias.html            Spanish conversion page (same event)
-  <campaign>/index.html   48 landing pages (32 EN + 16 ES)
+  <campaign>/index.html   50 landing pages (34 EN + 16 ES)
+  thank-you-resources/, gracias-recursos/   pages for "not yet" detention leads (fire no conversion)
+  find-a-detainee/        redirect stub for the retired page (see site.json → redirects)
 research/                 keyword research exports + US-vs-Canada analysis (Aug 2026)
 ```
 
@@ -140,6 +148,21 @@ campaign_page, form_location).
   that's right for detention/bond matters specifically
 - [ ] Still open: free vs. flat-rate consultation (contradicts
   /free-consultation/ sitelink)
+
+**From the Nov 30, 2026 landing page handoff — open items:**
+- [ ] **Consultation fee amount** from the client: every page still says the
+  firm will confirm "any consultation fee" and gives no number. Once known
+  it goes next to the $2,500 line, in the costs section and in the form
+  disclosure (`site.json → consultation.line`).
+- [ ] **Japan and Singapore**: consular post and visa validity period from
+  the attorney. The three new E-2 pages name no post and state no validity
+  figure until then.
+- [ ] Ads side: remove the "Find a Detainee" sitelink; set the call
+  conversion to 90 seconds or longer; add the "we are not ICE" greeting on
+  the tracking number; split the E-2 campaign by country onto the new pages.
+- [ ] If the old "Lead Form (Ads)" GTM trigger matches on a URL containing
+  "thank-you" or "gracias", it will also fire on the new resources pages
+  (see STRATEGY.md, hiring-line section).
 
 **From the Oct 7, 2026 Google Ads audit (fix list PDF):**
 - [ ] **REDEPLOY — the live site is stale.** The audit saw placeholder

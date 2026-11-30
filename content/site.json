@@ -77,5 +77,8 @@
     "[PASTE VERBATIM GOOGLE REVIEW — second review for this practice area.]"
   ],
   "callrail_swap_url": "https://cdn.calltrk.com/companies/854671427/7797451931b808e7df78/12/swap.js",
-  "callrail_note": "SET 2026-09-03 per client: CallRail swap.js (company 854671427), rendered before </body> on every page. Stored with explicit https: (CallRail issues it protocol-relative; identical on the live site, and this way it also works in local previews). VERIFY in CallRail that the swap target matches the displayed number (866) 655-3729 so DNI fires, and that the pool covers Google Ads keyword-level attribution."
+  "callrail_note": "SET 2026-09-03 per client: CallRail swap.js (company 854671427), rendered before </body> on every page. Stored with explicit https: (CallRail issues it protocol-relative; identical on the live site, and this way it also works in local previews). VERIFY in CallRail that the swap target matches the displayed number (866) 655-3729 so DNI fires, and that the pool covers Google Ads keyword-level attribution.",
+  "redirects": {
+    "find-a-detainee": "immigration-detention-lawyer"
+  }
 }

@@ -19,3 +19,17 @@
   for = "/assets/*"
   [headers.values]
     Cache-Control = "public, max-age=86400"
+
+# Retired pages (Nov 30, 2026): /find-a-detainee/ invited locator-only calls.
+# force = true so the 301 wins over the fallback stub that build.py also emits.
+[[redirects]]
+  from = "/find-a-detainee"
+  to = "/immigration-detention-lawyer/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/find-a-detainee/*"
+  to = "/immigration-detention-lawyer/"
+  status = 301
+  force = true

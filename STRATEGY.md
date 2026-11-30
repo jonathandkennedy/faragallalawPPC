@@ -45,7 +45,7 @@ story, and use volume clusters (family, local, citizenship) to fill capacity.
 | 26 | `/ajuste-de-estatus/` | Ajuste de estatus (Español) | ajuste de estatus 1,000 @ $5.69 · ajuste de estatus por matrimonio 260 @ $4.80 | Medium | US national (ES) |
 | 27 | `/ice-detention-lawyer-texas/` | ICE detention — Texas (geo lander) | Texas slice of the detention cluster (TX holds more ICE detainees than any state); ice detention lawyer + facility/bond terms, geo-modified | Medium-high, urgent | **Texas** |
 | 28 | `/texas-deportation-defense-lawyer/` | Deportation defense — Texas (geo lander) | texas deportation lawyer / deportation lawyer houston-dallas-san antonio-el paso tail; TX courts run the busiest dockets | Medium | **Texas** |
-| 29–39 | eleven `/…/` sitelink pages | Conversion sitelinks (see below) | Not bid on directly — they receive sitelink clicks from all campaigns | — | Inherit campaign geo |
+| 29–39 | ten `/…/` sitelink pages (`/find-a-detainee/` retired Nov 30) | Conversion sitelinks (see below) | Not bid on directly — they receive sitelink clicks from all campaigns | — | Inherit campaign geo |
 | 40 | `/detenido-por-ice-texas/` | Detención ICE — Texas (Español) | Spanish Texas detention: detenido por ice texas / abogado de fianzas tail; ES detention CPCs price HIGHER than EN (localizador $16.43 vs $6.14) | Medium-high, urgent | **Texas** (ES) |
 | 41 | `/abogado-de-deportacion-texas/` | Deportación — Texas (Español) | Spanish Texas removal defense: abogado de deportacion texas/houston/dallas tail | Medium | **Texas** (ES) |
 | 42 | `/abogado-de-inmigracion-dallas/` | Abogado — Dallas (Español) | [abogado de inmigracion dallas] already spends ~$184 @ QS 5 landing on the national page — set as keyword-level final URL like Houston | Medium | **DFW** (ES) |
@@ -54,6 +54,9 @@ story, and use volume clusters (family, local, citizenship) to fill capacity.
 | 46 | `/ice-detention-lawyer-louisiana/` | ICE detention — Louisiana | Winn, Jena, Pine Prairie, Jackson Parish — LA holds more detainees than any state but TX | Medium-high, urgent | **Louisiana** |
 | 47 | `/ice-detention-lawyer-georgia-florida/` | ICE detention — GA & FL | Stewart, Folkston, Krome, Broward, Baker | Medium-high, urgent | **GA + FL** |
 | 48 | `/detenido-por-ice-otros-estados/` | Detención — otros estados (ES) | transfer-chasing families: LA/AZ/GA/FL/CA/NJ facilities named | Medium-high, urgent | US national (ES) |
+| 49 | `/e2-visa-lawyer/` | E-2 — any treaty country | Default lander for non-Canadian E-2 traffic | Very high | E-2 campaign, all target countries |
+| 50 | `/e2-visa-japanese-citizens/` | E-2 — Japan | English-language searches from Japan (Japanese-language page is a possible phase 2) | Very high | **Japan** |
+| 51 | `/e2-visa-singapore-citizens/` | E-2 — Singapore | English-language searches from Singapore | Very high | **Singapore** |
 | 43 | `/abogado-de-inmigracion-san-antonio/` | Abogado — San Antonio (Español) | [abogado de inmigracion san antonio] ~$214 @ QS 3 — same keyword-level final URL treatment | Medium | **San Antonio** (ES) |
 
 ### Texas landers (pages 27–28 EN, 40–41 ES)
@@ -209,7 +212,7 @@ them at account or campaign level.
 | Speak to a Lawyer | `/speak-to-a-lawyer/` | "Call now or get a callback" / "English and Spanish" | All EN campaigns |
 | Se Habla Español | `/se-habla-espanol/` | "Todo su caso en español" / "Llame o pida una llamada" | All campaigns (EN + ES) |
 | Check Bond Eligibility | `/bond-eligibility/` | "Straight answer on bond" / "Flat fee for the bond stage" | Detention + deportation (14, 15, 23, 24, 27, 28) |
-| Find a Detainee | `/find-a-detainee/` | "Locator steps that work" / "Lawyer on record before transfer" | Detention campaigns + the 135k/mo locator campaign |
+| ~~Find a Detainee~~ | ~~`/find-a-detainee/`~~ | **Retired Nov 30, 2026** — it invited locator-only calls. The URL 301s to `/immigration-detention-lawyer/`. Remove the sitelink asset in Google Ads. | — |
 | Our Flat Fees | `/fees/` | "No hourly billing" / "Know the cost before you start" | All campaigns |
 
 **Batch 2 — client-supplied set (new pages 35–39 + three mapped to existing
@@ -247,9 +250,12 @@ Notes:
   usa.gov/detained-by-ice. Hero bullets lead with the $2,500 fee; the
   "we locate your family member" promise (the locator-searcher bait) is
   demoted to last.
-- `/find-a-detainee/` is also a legitimate **landing page** for the helpful-first
-  ad group of the `ice detainee locator` (135k/mo) campaign — it leads with
-  locator instructions, which is what that searcher needs and what converts.
+- `/find-a-detainee/` is **retired** (Nov 30, 2026). Locator-intent traffic
+  turned out to produce calls from people who only want to know where a
+  relative is held. The page is deleted, the URL redirects to
+  `/immigration-detention-lawyer/` (host-level 301 in `netlify.toml` and
+  `vercel.json`, plus a stub page that forwards the query string), and the
+  locator campaign idea above is withdrawn.
 - `/reviews/` currently routes to the firm's Google profile; once verbatim
   review quotes are approved (launch item), add them to the page itself.
 
@@ -259,11 +265,12 @@ All nine detention pages (24/25 national, the four geo landers, both bond
 pages) now carry the qualification layer: the **$2,500-down / cards-accepted
 fee bar** above the fold, the same line in the sticky bar, the rewritten
 "What it costs, straight" section, required form fields
-`retainer_ability` (pay_now / credit_card / not_yet) and `detained_state`,
+`retainer_ability` (pay_today / credit_card / not_yet) and `detained_state`,
 the before-you-call checklist, and the locator deflection line
 (locator.ice.gov). A `not_yet` answer still submits to Formspree (we keep
-the email) but shows an inline guidance state instead of the thank-you
-redirect, and fires `lead_unqualified`; every other answer fires
+the email) but is sent to a separate resources page (`/thank-you-resources/`
+or `/gracias-recursos/`: official locator, usa.gov guide, email follow-up,
+no callback promise, and no `generate_lead`), and fires `lead_unqualified`; every other answer fires
 `lead_qualified` (with lead_language, lead_page, retainer_ability,
 detained_state, who_detained, situation) and redirects with `qual=1`, which
 reveals the "have the card ready" line on the thank-you page.
@@ -294,14 +301,78 @@ not before. If container access ever
 arrives, GA4 `lead_qualified`/`lead_unqualified` event tags are still
 worth adding for reporting (key event: lead_qualified only).
 - Calls: in CallRail, tag calls `Qualified` when the caller confirms the
-  retainer and import that as the primary call conversion; otherwise set
-  the call conversion threshold to ≥120s and make it primary with any-call
-  secondary. Intake must ask the retainer question in the first 60 seconds
-  for the duration threshold to mean anything.
+  retainer and import that as the primary call conversion; otherwise count
+  a call as a conversion only at **90 seconds or longer** (Nov 30 handoff;
+  supersedes the earlier 60s/120s figures in this file). Intake must ask
+  the retainer question in the first 60 seconds for the duration threshold
+  to mean anything.
 - Ad copy must stay consistent with the pages: "Desde $2,500 de Anticipo" /
   "From $2,500 Down", "Aceptamos Tarjeta de Crédito" / "Credit Cards
   Accepted". If the client ever changes the number, pages and ads change
   the same day.
+
+## Hiring-line layer (Nov 30 handoff — implemented site-side)
+
+Problem: the detention campaigns were producing calls from people who only
+want to find out where a relative is held. The thirteen detention and
+removal landers (`"hire_line": true` in the page JSON: the nine detention
+pages plus the four deportation pages) now make the visitor self-select
+before calling:
+
+- **Locator box directly under the H1**, above every phone number and CTA
+  in the page body: you don't need a lawyer to find someone, we can't look
+  them up by phone, use locator.ice.gov, "this phone line is for hiring a
+  lawyer only." Verified fully visible without scrolling at 390x844,
+  375x667 and 360x740 on all thirteen pages.
+- **Private-firm line** ("We are not ICE or a government agency") in a
+  strip under the top bar and directly above each form.
+- **No locating promise** in any H1, subheadline, hero bullet or meta
+  description. Locating stays only in the process section, framed as paid
+  work ("Once hired, we confirm where they're held…").
+- **Every call element is labelled as a hiring line** (top bar, sticky bar,
+  hero and final call lines, the urgent-answer nudge), and the fee
+  ("Cases from $2,500 down") sits under each hero/final phone number.
+- **Form logic**: choosing "I can't find where they're being held" (or
+  state = "Don't know") shows the locator box under the field without
+  blocking the submit; `not_yet` goes to the resources page described
+  above. `lead_form_submit` now also carries `citizenship` on E-2 pages.
+
+Not page work, but closes the same leak (owner: Jon / the firm):
+- Greeting on the tracking number before the call connects, Spanish first
+  then English: "Faragalla Law, bufete privado de abogados de inmigración.
+  No somos ICE. Para saber dónde está detenida una persona, visite locator
+  punto ice punto gov. Para contratar un abogado, permanezca en la línea."
+- 90-second minimum for the call conversion (see above).
+- Remove the "Find a Detainee" sitelink; rewrite the disapproved "Detenido
+  en Otro Estado" sitelink description without "Lo ubicamos".
+
+Check once in GTM, if anyone gets access: the old "Lead Form (Ads)"
+thank-you-pageview trigger. If it matches on "URL contains thank-you /
+gracias", it will also match the new `/thank-you-resources/` and
+`/gracias-recursos/` pages and count `not_yet` leads. The pages themselves
+push no `generate_lead`, so an event-based trigger is unaffected.
+
+## E-2 country landers (Nov 30 handoff)
+
+The E-2 campaign now targets Canada, Japan and Singapore. Four pages share
+one form (same "Country of citizenship" dropdown: Canada, Japan, Singapore,
+United Kingdom, Other treaty country, Not sure; the country page preselects
+its own country) so answers are comparable, and `citizenship` rides on the
+`lead_form_submit` dataLayer event:
+
+| Page | Audience |
+|---|---|
+| `/e2-visa-canadian-citizens/` | Canada (existing page; Toronto wording kept) |
+| `/e2-visa-lawyer/` | Any treaty-country national: default for non-Canadian traffic |
+| `/e2-visa-japanese-citizens/` | Japan |
+| `/e2-visa-singapore-citizens/` | Singapore |
+
+**Waiting on the attorney:** the consular post and the visa validity period
+for Japan and for Singapore. Until supplied, the three new pages say "the
+U.S. embassy or consulate that handles E visas for your country" and "we
+confirm the current validity period at the consultation" — no post is
+named and no validity figure is stated. Once the pages are live, split the
+E-2 campaign by country and point each at its lander.
 
 ## Negative keywords (shared list, all campaigns)
 

@@ -2,16 +2,17 @@
   "slug": "ice-detention-lawyer-louisiana",
   "campaign": "ICE Detention — Louisiana",
   "priority": 46,
+  "hire_line": true,
   "section": "Detention & removal — geo landers",
   "meta_title": "ICE Detention Lawyer Louisiana | Faragalla Law",
-  "meta_description": "Is a loved one in ICE detention in Louisiana — Winn, Jena, Pine Prairie, or Jackson Parish? We locate them, get on record fast, and fight the bond hearing. From $2,500 down. Cards accepted. Call now.",
+  "meta_description": "Is a loved one in ICE detention in Louisiana — Winn, Jena, Pine Prairie, or Jackson Parish? We get on record fast (G-28) and fight the bond hearing. From $2,500 down. Cards accepted. Call now.",
   "eyebrow": "ICE Detention Lawyer — Louisiana",
   "h1": "ICE Detention Lawyer in Louisiana — Winn, Jena, Pine Prairie, Jackson Parish",
   "hero_sub": "Is a loved one locked up by ICE in Louisiana? Get a detention lawyer moving today — the first days decide the most.",
   "bullets": [
     "From $2,500 down — cards accepted. You can hire us regardless of your own status.",
     "Bond hearings argued with a full evidence package — not a plea",
-    "We locate detainees in Louisiana facilities and get on record fast"
+    "We get on record fast in Louisiana facilities (G-28) and build the bond request"
   ],
   "offer_name": "Detention Response",
   "cta_label": "Get Help for My Loved One Now",
@@ -49,7 +50,7 @@
       "options": [
         {
           "label": "Yes — I can pay today",
-          "value": "pay_now"
+          "value": "pay_today"
         },
         {
           "label": "Yes — with a credit card",
@@ -125,8 +126,8 @@
       "body": "You're the one who can act. We work through you: you hire us — from anywhere in the country — we get on record with the facility and the court, and we keep you informed at every step, in English or Spanish."
     },
     {
-      "title": "From Locating Them to Release, One Team",
-      "body": "We find which Louisiana facility is holding them, enter appearance, request the bond hearing, build the release package, and stand next to them before the judge — then keep defending the removal case after they're out."
+      "title": "From Bond to Release, One Team",
+      "body": "Once hired, we confirm which Louisiana facility is holding them, enter appearance, request the bond hearing, build the release package, and stand next to them before the judge — then keep defending the removal case after they're out."
     },
     {
       "title": "Straight Answers Under Pressure",
@@ -140,7 +141,7 @@
   "process": [
     {
       "title": "Step 1: Locate Them and Get on Record (G-28)",
-      "body": "With a name, country of birth, and ideally the A-number, we find the facility — Louisiana holds some of the country's largest, from Winn and Jena to Pine Prairie and Jackson Parish — file the G-28 attorney appearance, and make contact, usually within a business day."
+      "body": "Once hired, we confirm where they're being held — Louisiana holds some of the country's largest facilities, from Winn and Jena to Pine Prairie and Jackson Parish — and get on record with the G-28 attorney appearance, usually within a business day."
     },
     {
       "title": "Step 2: Build the Immigration Bond Case",
@@ -168,7 +169,7 @@
     "Your spouse, parent, child, or other loved one was picked up by ICE in Louisiana",
     "Someone you love is being held in a Louisiana detention facility — Winn Correctional Center, Central Louisiana ICE Processing Center (Jena), Pine Prairie ICE Processing Center, Jackson Parish Correctional Center, or anywhere else",
     "They were transferred into Louisiana from another state and the family lost track of the case",
-    "You don't know where they're being held — locating them is step one",
+    "You don't know where they're being held and want a lawyer on the case — once hired, confirming the location is our first step",
     "They have an ICE check-in coming and the family wants counsel ready first"
   ],
   "who_not": [
@@ -187,7 +188,7 @@
   "faq": [
     {
       "q": "How do I find someone in ICE detention in Louisiana?",
-      "a": "Use ICE's Online Detainee Locator (locator.ice.gov): search by A-number and country of birth, or by name, date of birth, and country. The A-number — 9 digits on any immigration paperwork — is the key, so look for old documents. Two Louisiana realities: people booked in the last day or two may not appear yet, and detainees are transferred between facilities — and into Louisiana from other states — without notice, so a location can go stale overnight. If you can't find them, that's exactly the first thing we do. The government's official guide on what to do when someone is detained: usa.gov/detained-by-ice."
+      "a": "Use ICE's Online Detainee Locator (locator.ice.gov): search by A-number and country of birth, or by name, date of birth, and country. The A-number — 9 digits on any immigration paperwork — is the key, so look for old documents. Two Louisiana realities: people booked in the last day or two may not appear yet, and detainees are transferred between facilities — and into Louisiana from other states — without notice, so a location can go stale overnight. Once you've hired us, confirming where they're held is the first thing we do. The government's official guide on what to do when someone is detained: usa.gov/detained-by-ice."
     },
     {
       "q": "Can my loved one get out on bond?",
@@ -217,7 +218,7 @@
     "gursharan"
   ],
   "final_heading": "Get an Immigration Detention Lawyer Working on This Today",
-  "final_sub": "Call now if it's urgent. Otherwise send what you know — name, A-number, facility — and we'll start locating and moving on bond.",
+  "final_sub": "Call now if it's urgent. Otherwise send what you know — name, A-number, facility — and we'll get on the case and move on bond.",
   "site_overrides": {
     "response_promise": "A loved one in detention is a call-now situation — forms are answered within one business day, calls come first"
   },
@@ -231,6 +232,5 @@
       "Who the sponsor with lawful status will be",
       "**The card or payment method for the $2,500 retainer** — so we can open the case on the first call"
     ]
-  },
-  "hero_note": "Just trying to find where someone is held? The official locator is locator.ice.gov. This page is for hiring a lawyer."
+  }
 }

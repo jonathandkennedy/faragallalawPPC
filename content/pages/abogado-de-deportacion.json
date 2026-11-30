@@ -2,6 +2,7 @@
   "slug": "abogado-de-deportacion",
   "campaign": "Abogado de Deportación (Español)",
   "priority": 23,
+  "hire_line": true,
   "lang": "es",
   "meta_title": "Abogado de Deportación | Faragalla Law",
   "meta_description": "¿En proceso de deportación, con un familiar detenido o con una orden antigua? Defensa migratoria en español: fianzas, cancelación, asilo y mociones. Casos urgentes: llame ahora.",
@@ -131,7 +132,7 @@
     },
     {
       "q": "¿Mi familiar debe firmar lo que le da ICE?",
-      "a": "No antes de entenderlo. Firmar una salida voluntaria o una orden estipulada puede renunciar al derecho de ver a un juez. Toda persona tiene derecho a decir que quiere hablar con un abogado. Si hay un detenido, llámenos con su nombre completo y número A: lo localizamos y nos movemos sobre el caso."
+      "a": "No antes de entenderlo. Firmar una salida voluntaria o una orden estipulada puede renunciar al derecho de ver a un juez. Toda persona tiene derecho a decir que quiere hablar con un abogado. Si hay un detenido, llámenos para contratar abogado, con su nombre completo y número A: una vez contratados, confirmamos dónde está y nos movemos sobre el caso."
     }
   ],
   "service_name": "Servicios de Defensa de Deportación (Español)",

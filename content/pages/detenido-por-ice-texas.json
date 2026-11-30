@@ -2,17 +2,18 @@
   "slug": "detenido-por-ice-texas",
   "campaign": "Detención ICE — Texas (Español)",
   "priority": 40,
+  "hire_line": true,
   "lang": "es",
   "section": "Detention & removal — geo landers",
   "meta_title": "Detenido por ICE en Texas | Faragalla Law",
-  "meta_description": "¿Un ser querido detenido por ICE en Texas? Lo localizamos, entramos al caso rápido y peleamos la audiencia de fianza con un expediente completo. Usted puede contratarnos desde afuera, sin importar su propio estatus. Llame ya.",
+  "meta_description": "¿Un ser querido detenido por ICE en Texas? Entramos al caso rápido (G-28) y peleamos la audiencia de fianza con un expediente completo. Usted puede contratarnos desde afuera, sin importar su propio estatus. Llame ya.",
   "eyebrow": "Abogado para Detenidos por ICE — Texas",
   "h1": "Detenido por ICE en Texas — Abogados para Detenidos y Fianza",
   "hero_sub": "¿Un ser querido encerrado por ICE? Ponga a un abogado a trabajar hoy — los primeros días deciden casi todo.",
   "bullets": [
     "Desde $2,500 de anticipo — aceptamos tarjeta. Puede contratarnos sin importar su propio estatus.",
     "Audiencias de fianza peleadas con un expediente completo — no con súplicas",
-    "Localizamos detenidos en los centros de Texas y entramos al caso rápido"
+    "Entramos al caso rápido en los centros de Texas (G-28) y preparamos la solicitud de fianza"
   ],
   "offer_name": "Respuesta de Detención",
   "cta_label": "Obtener Ayuda para Mi Familiar Ya",
@@ -50,7 +51,7 @@
       "options": [
         {
           "label": "Sí — puedo pagarlo hoy",
-          "value": "pay_now"
+          "value": "pay_today"
         },
         {
           "label": "Sí — con tarjeta de crédito",
@@ -126,8 +127,8 @@
       "body": "Usted es quien puede actuar. Trabajamos a través de usted: usted nos contrata — desde cualquier parte de Texas o de otro estado — nosotros entramos al expediente ante el centro y la corte, y le informamos cada paso, en español."
     },
     {
-      "title": "De Localizarlo a la Libertad, Un Solo Equipo",
-      "body": "Encontramos en cuál centro de Texas lo tienen, entramos al caso, pedimos la audiencia de fianza, armamos el expediente de libertad y lo acompañamos ante el juez — y después seguimos defendiendo el caso de deportación."
+      "title": "De la fianza a la libertad, un solo equipo",
+      "body": "Una vez contratados, confirmamos en cuál centro de Texas lo tienen, entramos al caso, pedimos la audiencia de fianza, armamos el expediente de libertad y lo acompañamos ante el juez — y después seguimos defendiendo el caso de deportación."
     },
     {
       "title": "Respuestas Claras Bajo Presión",
@@ -141,7 +142,7 @@
   "process": [
     {
       "title": "Paso 1: Localizarlo y Entrar al Caso (G-28)",
-      "body": "Con el nombre, el país de nacimiento y de preferencia el número A, encontramos el centro — Texas tiene docenas, de Conroe y Pearsall a Anson, Alvarado, Laredo y Port Isabel — presentamos el G-28 y hacemos contacto, normalmente dentro de un día hábil."
+      "body": "Una vez contratados, confirmamos dónde está — Texas tiene docenas de centros, de Conroe y Pearsall a Anson, Alvarado, Laredo y Port Isabel — y entramos al caso (G-28), normalmente dentro de un día hábil."
     },
     {
       "title": "Paso 2: Armar el Caso de Fianza",
@@ -169,7 +170,7 @@
     "Se llevaron a su esposo(a), padre, madre, hijo(a) u otro ser querido en Texas",
     "Alguien que usted quiere está en un centro de Texas — Montgomery (Conroe), South Texas (Pearsall), Bluebonnet (Anson), Prairieland (Alvarado), Port Isabel, Karnes, Laredo o cualquier otro",
     "Lo trasladaron a Texas desde otro estado y la familia perdió el rastro del caso",
-    "No sabe dónde lo tienen — localizarlo es el primer paso",
+    "No sabe dónde lo tienen y quiere un abogado en el caso — una vez contratados, confirmarlo es nuestro primer paso",
     "Tiene una cita de control con ICE y la familia quiere abogado listo antes"
   ],
   "who_not": [
@@ -188,7 +189,7 @@
   "faq": [
     {
       "q": "¿Cómo encuentro a alguien detenido por ICE en Texas?",
-      "a": "Use el Localizador de Detenidos de ICE en internet (locator.ice.gov): busque con el número A y el país de nacimiento, o con nombre, fecha de nacimiento y país. El número A — 9 dígitos que aparecen en cualquier papel de inmigración — es la llave de todo; busque documentos viejos. Dos realidades de Texas: las personas recién detenidas pueden tardar en aparecer, y a los detenidos los trasladan entre centros — y hacia Texas desde otros estados — sin aviso, así que una ubicación puede cambiar de un día a otro. Si no lo encuentra, eso es exactamente lo primero que hacemos nosotros. Guía oficial del gobierno sobre qué hacer cuando alguien está detenido: usa.gov/detained-by-ice."
+      "a": "Use el Localizador de Detenidos de ICE en internet (locator.ice.gov): busque con el número A y el país de nacimiento, o con nombre, fecha de nacimiento y país. El número A — 9 dígitos que aparecen en cualquier papel de inmigración — es la llave de todo; busque documentos viejos. Dos realidades de Texas: las personas recién detenidas pueden tardar en aparecer, y a los detenidos los trasladan entre centros — y hacia Texas desde otros estados — sin aviso, así que una ubicación puede cambiar de un día a otro. Una vez contratados, confirmar dónde está es lo primero que hacemos. Guía oficial del gobierno sobre qué hacer cuando alguien está detenido: usa.gov/detained-by-ice."
     },
     {
       "q": "¿Puede salir bajo fianza?",
@@ -218,7 +219,7 @@
     "gursharan"
   ],
   "final_heading": "Ponga a un Abogado de Detención a Trabajar en Esto Hoy",
-  "final_sub": "Si es urgente, llame ahora. Si no: envíe lo que sepa — nombre, número A, centro — y empezamos a localizarlo y a mover la fianza.",
+  "final_sub": "Si es urgente, llame ahora. Si no: envíe lo que sepa — nombre, número A, centro — y entramos al caso y movemos la fianza.",
   "site_overrides": {
     "response_promise": "Un familiar detenido es motivo para llamar ya — los formularios se responden dentro de un día hábil, las llamadas primero"
   },
@@ -232,6 +233,5 @@
       "Quién va a ser el patrocinador con estatus legal",
       "**La tarjeta o forma de pago para el anticipo de $2,500** — así abrimos el caso en la primera llamada"
     ]
-  },
-  "hero_note": "¿Solo busca dónde está su familiar? El localizador oficial es locator.ice.gov. Esta página es para contratar abogado."
+  }
 }

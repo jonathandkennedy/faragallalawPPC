@@ -2,6 +2,7 @@
   "slug": "immigration-bond-lawyer",
   "campaign": "Immigration Bond Lawyer",
   "priority": 45,
+  "hire_line": true,
   "meta_title": "Immigration Bond Lawyer | ICE Bond Hearing Attorney | Faragalla Law",
   "meta_description": "Is your loved one detained and waiting on bond? Immigration judges grant bond on a record — ties, address, work, sponsor. We build it in days and request the earliest hearing. From $2,500 down. Cards accepted.",
   "eyebrow": "Immigration Bond Lawyer",
@@ -19,7 +20,6 @@
   "form_sub": "Urgent? Call the number above right now. Otherwise: send what you know — A-number, facility, any record — and we'll move.",
   "fee_bar": "**Detention cases start at $2,500 down** · Credit and debit cards accepted · Attorney fee is separate from the bond the judge sets.",
   "fee_bar_short": "From $2,500 · Cards accepted",
-  "hero_note": "Just trying to find where someone is held? The official locator is locator.ice.gov. This page is for hiring a lawyer.",
   "qualifiers": [
     {
       "name": "relationship",
@@ -37,10 +37,9 @@
       "label": "Where do things stand?",
       "options": [
         "Just picked up — within the last few days",
-        "In a Texas detention facility now",
+        "In a detention facility now",
         "Detained with a court date coming",
         "I can't find where they're being held",
-        "They were transferred to Texas from another state",
         "Not sure — need help figuring it out"
       ]
     },
@@ -50,7 +49,7 @@
       "options": [
         {
           "label": "Yes — I can pay today",
-          "value": "pay_now"
+          "value": "pay_today"
         },
         {
           "label": "Yes — with a credit card",
@@ -141,7 +140,7 @@
   "process": [
     {
       "title": "Locate them and get on record (G-28)",
-      "body": "With a name, country of birth, and ideally the A-number, we find the facility, file the G-28 attorney appearance, and make contact — usually within a business day."
+      "body": "Once hired, we confirm where they're being held and get on record with the G-28 attorney appearance — usually within a business day. From you we need a name, country of birth, and ideally the A-number."
     },
     {
       "title": "Request the earliest hearing",
@@ -170,7 +169,7 @@
     "Your loved one is detained and you want to request bond",
     "Bond was denied and circumstances have changed — a new hearing can be requested",
     "Bond was set too high and you want a redetermination",
-    "You don't know where they're being held — locating them is step one"
+    "You don't know where they're being held and want a lawyer on the case — once hired, confirming the location is our first step"
   ],
   "who_not": [
     "You only need money to pay a bond that's already set — we are not a bondsman or a lender, and a lawyer can't reduce what you already owe ICE",

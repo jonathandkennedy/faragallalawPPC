@@ -2,6 +2,7 @@
   "slug": "fianza-de-inmigracion",
   "campaign": "Fianza de Inmigración (Español)",
   "priority": 44,
+  "hire_line": true,
   "lang": "es",
   "meta_title": "Abogado de Fianza de Inmigración | Fianza de ICE | Faragalla Law",
   "meta_description": "¿Su familiar está detenido y necesita fianza? El juez decide con un expediente: lazos, domicilio, trabajo, patrocinador. Lo armamos en días y pedimos la audiencia más pronta. Desde $2,500 de anticipo. Aceptamos tarjeta.",
@@ -20,7 +21,6 @@
   "form_sub": "¿Es urgente? Llame ahora al número de arriba. Si no: envíe lo que sepa — número A, centro, antecedentes — y nos ponemos en marcha.",
   "fee_bar": "**Casos de detención desde $2,500 de anticipo** · Aceptamos tarjetas de crédito y débito · Lo que pague es para su abogado; la fianza del juez es aparte.",
   "fee_bar_short": "Desde $2,500 · Aceptamos tarjeta",
-  "hero_note": "¿Solo busca dónde está su familiar? El localizador oficial es locator.ice.gov. Esta página es para contratar abogado.",
   "qualifiers": [
     {
       "name": "parentesco",
@@ -38,10 +38,9 @@
       "label": "¿Cómo está la situación?",
       "options": [
         "Se lo acaban de llevar — en los últimos días",
-        "Está en un centro de detención en Texas",
+        "Está en un centro de detención ahora",
         "Detenido y con fecha de corte próxima",
         "No sé dónde lo tienen",
-        "Lo trasladaron a Texas desde otro estado",
         "No estoy seguro(a) — necesito ayuda para entender"
       ]
     },
@@ -51,7 +50,7 @@
       "options": [
         {
           "label": "Sí — puedo pagarlo hoy",
-          "value": "pay_now"
+          "value": "pay_today"
         },
         {
           "label": "Sí — con tarjeta de crédito",
@@ -142,7 +141,7 @@
   "process": [
     {
       "title": "Localizarlo y entrar al caso (G-28)",
-      "body": "Con el nombre, el país de nacimiento y de preferencia el número A, encontramos el centro, presentamos el G-28 y hacemos contacto — normalmente dentro de un día hábil."
+      "body": "Una vez contratados, confirmamos dónde está y entramos al caso (G-28) — normalmente dentro de un día hábil. De usted necesitamos el nombre, el país de nacimiento y de preferencia el número A."
     },
     {
       "title": "Pedir la audiencia más pronta",
@@ -171,7 +170,7 @@
     "Su familiar está detenido y quiere pedir la fianza",
     "Ya le negaron la fianza y hay un cambio de circunstancias — se puede pedir una nueva audiencia",
     "La fianza quedó fijada muy alta y quiere pedir una reducción",
-    "No sabe dónde lo tienen — localizarlo es el primer paso"
+    "No sabe dónde lo tienen y quiere un abogado en el caso — una vez contratados, confirmarlo es nuestro primer paso"
   ],
   "who_not": [
     "Solo busca ayuda económica para pagar la fianza — no somos fiadores ni prestamistas, y un abogado no reduce el monto que usted ya debe pagar a ICE",

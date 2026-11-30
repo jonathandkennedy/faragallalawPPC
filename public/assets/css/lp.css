@@ -807,32 +807,15 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .hero__note a { color: #d9e6f2; }
 
 /* Sticky-bar fee line */
-.stickybar { flex-wrap: wrap; }
-
 .stickybar__fee {
-  flex-basis: 100%;
+  grid-column: 1 / -1;   /* own row above the two buttons */
   text-align: center;
   font-size: 12.5px;
   font-weight: 700;
-  color: var(--navy-900);
-  margin-bottom: 2px;
+  line-height: 1.2;
+  color: #ffcf70;
+  margin-bottom: -4px;
 }
-
-/* Inline "not yet" state after an unqualified submit */
-.lp-form__notyet {
-  margin-top: 8px;
-  padding: 16px;
-  border-radius: 10px;
-  background: #fff7e6;
-  border: 1px solid #f0c36d;
-  color: var(--navy-950);
-}
-
-.lp-form__notyet-lead { margin: 0 0 10px; font-weight: 700; }
-
-.lp-form__notyet ul { margin: 0; padding-left: 20px; display: grid; gap: 8px; font-size: 14.5px; }
-
-.lp-form__notyet a { color: var(--navy-900); font-weight: 800; }
 
 /* "Have this ready before you call" checklist */
 .call-checklist {
@@ -980,3 +963,90 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 }
 
 .form-card__locator a { color: var(--navy-800); font-weight: 700; }
+
+/* ---------- Hiring-line layer (detention / removal landers, Nov 30 handoff) ---------- */
+
+/* Private-firm notice: a strip directly under the top bar */
+.lp-notice {
+  margin: 0;
+  padding: 6px 16px;
+  background: #06182b;
+  color: #d9e6f2;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+}
+
+/* Top-bar phone carries a visible "call to hire a lawyer" label */
+.lp-header__hire {
+  display: inline-block;
+  max-width: 118px;
+  white-space: normal;
+  font-size: 11.5px;
+  font-weight: 800;
+  line-height: 1.15;
+  text-align: left;
+}
+
+.lp-header--hire .lp-header__cta.btn { display: none; }
+
+@media (min-width: 720px) {
+  .lp-header--hire .lp-header__cta.btn { display: inline-flex; }
+  .lp-header__hire { max-width: none; font-size: 13px; }
+}
+
+/* Locator deflection box: directly under the H1, above every phone number */
+.locator-box {
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  border: 2px solid #ffb020;
+  border-radius: 10px;
+  background: var(--white);
+  color: var(--navy-950);
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+
+.locator-box p { margin: 0; }
+
+.locator-box a { color: var(--navy-800); font-weight: 800; }
+
+.locator-box--inline {
+  margin: 8px 0 0;
+  background: #fff7e6;
+  border: 1px solid #f0c36d;
+}
+
+.is-hire .hero h1 { margin-bottom: 12px; }
+
+.is-hire .hero .fee-bar { margin-bottom: 14px; }
+
+/* Fee repeated under each phone number */
+.call-fee {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffcf70;
+}
+
+/* Private-firm line directly above each form */
+.form-card__private {
+  margin: 0 0 12px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #eef3f8;
+  color: var(--navy-900);
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+/* Sticky bar: the longer hiring-line label wraps to two lines */
+.is-hire { --stickybar-h: 96px; }
+
+.is-hire .stickybar .btn { font-size: 13.5px; line-height: 1.15; padding: 10px 8px; }
+
+/* Resources page for "not yet" leads */
+.res-h2 { margin: 26px 0 14px; font-size: 20px; color: var(--navy-900); }
